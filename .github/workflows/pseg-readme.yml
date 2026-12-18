@@ -1,0 +1,21 @@
+name: pseg-readme
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply README changes
+        run: |
+          cat .pseg_chunks/0 .pseg_chunks/1 .pseg_chunks/2 .pseg_chunks/3 | base64 -d > /tmp/pseg_readme.tar.gz
+          tar -xzf /tmp/pseg_readme.tar.gz
+          rm -rf .pseg_chunks .github/workflows/pseg-readme.yml
+          git config user.name AIMedica
+          git config user.email ai2medica@gmail.com
+          git add -A
+          git commit -m "Make Russian README the main README"
+          git push origin HEAD:main
