@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pancreas-seg"
+version = "1.0.0"
+description = "Pancreas segmentation on CT scans with FennecSeg"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = [
+  "numpy",
+  "nibabel",
+  'fennecseg[hub] @ git+https://github.com/pycadd/FennecSeg',
+]
+
+[project.urls]
+Homepage = "https://github.com/adrenolitik/PancreasSeg"
+
+[project.scripts]
+pancreasseg = "pancreasseg.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

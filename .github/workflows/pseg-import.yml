@@ -1,0 +1,21 @@
+name: pseg-import
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild files
+        run: |
+          cat .pseg_chunks/0 .pseg_chunks/1 .pseg_chunks/2 .pseg_chunks/3 .pseg_chunks/4 .pseg_chunks/5 .pseg_chunks/6 .pseg_chunks/7 | base64 -d > /tmp/pseg_big.tar.gz
+          tar -xzf /tmp/pseg_big.tar.gz
+          rm -rf .pseg_chunks .github/workflows/pseg-import.yml
+          git config user.name AIMedica
+          git config user.email ai2medica@gmail.com
+          git add -A
+          git commit -m "PancreasSeg 1.0.0: pancreas segmentation and radiomics CLI"
+          git push origin HEAD:main
